@@ -1,0 +1,47 @@
+{
+  "name": "replaceholders-action",
+  "version": "1.0.0",
+  "description": "GitHub Action for generating context-aware files from templates",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && ncc build lib/main.js -o dist --source-map --license licenses.txt",
+    "package": "ncc build lib/main.js -o dist --source-map --license licenses.txt",
+    "test": "jest",
+    "all": "npm run build && npm run package"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lufomatics/replaceholders.git"
+  },
+  "keywords": [
+    "actions",
+    "node",
+    "setup",
+    "templates",
+    "yaml"
+  ],
+  "author": "lufomatics",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@actions/artifact": "^2.3.2",
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0",
+    "@octokit/rest": "^20.0.2",
+    "js-yaml": "^4.1.0",
+    "mustache": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.8",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mustache": "^4.2.5",
+    "@types/node": "^20.9.0",
+    "@typescript-eslint/eslint-plugin": "^6.12.0",
+    "@typescript-eslint/parser": "^6.12.0",
+    "@vercel/ncc": "^0.38.1",
+    "eslint": "^8.54.0",
+    "eslint-plugin-jest": "^27.6.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.2"
+  }
+}
