@@ -1,0 +1,56 @@
+name: Test Replaceholders Action
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Create test data
+      run: |
+        mkdir -p test-data test-templates test-output
+        cat > test-data/config.yml << 'EOF'
+        app:
+          name: "My Application"
+          version: "1.0.0"
+        environment: "production"
+        features:
+          - "authentication"
+          - "logging"
+          - "monitoring"
+        EOF
+        
+        cat > test-templates/app-config.txt << 'EOF'
+        Application: {{ .app.name }}
+        Version: {{ .app.version }}
+        Environment: {{ .environment }}
+        
+        Features:
+        {{ .features }}
+        EOF
+    
+    - name: Test Replaceholders Action
+      uses: ./
+      with:
+        data-path: 'test-data/config.yml'
+        template-path: 'test-templates/app-config.txt'
+        output-path: 'test-output/'
+        output-type: 'artifact'
+        
+    - name: Verify output
+      run: |
+        if [ -f "test-output/app-config.txt" ]; then
+          echo "✅ Output file created successfully"
+          echo "📄 File contents:"
+          cat test-output/app-config.txt
+        else
+          echo "❌ Output file not found"
+          exit 1
+        fi

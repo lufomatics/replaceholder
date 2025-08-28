@@ -1,0 +1,52 @@
+name: 'Replaceholders'
+description: 'Generate context-aware files from templates using a centralized, flexible source of truth'
+author: 'lufomatics'
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  data-path:
+    description: 'Path to YAML file containing data for placeholder replacement'
+    required: true
+  template-syntax:
+    description: 'Template syntax to use: mustache ({{ }}), shell (${ }), erb (<%= %>)'
+    required: false
+    default: 'mustache'
+  template-repo:
+    description: 'Repository containing template files (defaults to current repository)'
+    required: false
+  template-branch:
+    description: 'Branch to fetch template files from'
+    required: false
+  template-tag:
+    description: 'Tag to fetch template files from'
+    required: false
+  template-path:
+    description: 'Path to template file or directory'
+    required: true
+  recurse:
+    description: 'Whether to process directories recursively'
+    required: false
+    default: 'false'
+  output-type:
+    description: 'Output type: artifact, branch, pr, merge'
+    required: false
+    default: 'artifact'
+  output-path:
+    description: 'Path where processed files will be placed'
+    required: true
+  github-token:
+    description: 'GitHub token for API authentication'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  files-processed:
+    description: 'Number of files that were processed'
+  output-location:
+    description: 'Location where the processed files were placed'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
